@@ -1,4 +1,7 @@
 #pragma once
+
+#ifndef BLACKBONE_MINIMAL
+
 #include "../include/Types.h"
 #include <3rd_party/DIA/dia2.h>
 #include <Objbase.h>
@@ -56,3 +59,5 @@ private:
 };
 
 }
+
+#endif // !BLACKBONE_MINIMAL

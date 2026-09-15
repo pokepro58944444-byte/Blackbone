@@ -1,7 +1,7 @@
 #include "../Config.h"
 #include "ImageNET.h"
 
-#ifdef COMPILER_MSVC
+#if defined(COMPILER_MSVC) && !defined(BLACKBONE_MINIMAL)
 
 #include "mscoree.h"
 #include "metahost.h"

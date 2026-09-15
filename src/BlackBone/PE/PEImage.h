@@ -7,7 +7,9 @@
 #include "../Misc/Utils.h"
 
 #ifdef COMPILER_MSVC
+#ifndef BLACKBONE_MINIMAL
 #include "ImageNET.h"
+#endif
 #endif // COMPILER_MSVC
 
 #include <string>
@@ -287,7 +289,7 @@ public:
     /// <returns>DllCharacteristics</returns>
     BLACKBONE_API inline uint32_t DllCharacteristics() const { return _DllCharacteristics; }
 
-#ifdef COMPILER_MSVC
+#if defined(COMPILER_MSVC) && !defined(BLACKBONE_MINIMAL)
     /// <summary>
     /// .NET image parser
     /// </summary>
@@ -339,7 +341,7 @@ private:
     std::wstring _imagePath;                    // Image path
     std::wstring _manifestPath;                 // Image manifest container
 
-#ifdef COMPILER_MSVC
+#if defined(COMPILER_MSVC) && !defined(BLACKBONE_MINIMAL)
     ImageNET    _netImage;                      // .net image info
 #endif
 };

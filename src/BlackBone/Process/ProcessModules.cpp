@@ -12,8 +12,10 @@
 #include <iterator>
 
 #ifdef COMPILER_MSVC
+#ifndef BLACKBONE_MINIMAL
 #include <mscoree.h>
 #include <metahost.h>
+#endif
 #endif
 
 #include <3rd_party/VersionApi.h>
@@ -654,6 +656,14 @@ bool ProcessModules::InjectPureIL(
     DWORD& returnCode
     )
 {
+#ifdef BLACKBONE_MINIMAL
+    UNREFERENCED_PARAMETER( netVersion );
+    UNREFERENCED_PARAMETER( netAssemblyPath );
+    UNREFERENCED_PARAMETER( netAssemblyMethod );
+    UNREFERENCED_PARAMETER( netAssemblyArgs );
+    returnCode = 0;
+    return false;
+#else
     // split netAssemblyMethod string into class and method names
     size_t idx = netAssemblyMethod.find_last_of( '.' );
     if (idx == std::wstring::npos)
@@ -944,6 +954,7 @@ bool ProcessModules::InjectPureIL(
     address.Read( 0, 4, &returnCode );
 
     return true;
+#endif // !BLACKBONE_MINIMAL
 }
 
 #endif // COMPILER_MSVC

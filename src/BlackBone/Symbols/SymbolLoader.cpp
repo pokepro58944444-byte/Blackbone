@@ -1,5 +1,7 @@
 #include "SymbolLoader.h"
+#ifndef BLACKBONE_MINIMAL
 #include "PDBHelper.h"
+#endif
 #include "../Symbols/PatternLoader.h"
 #include "../PE/PEImage.h"
 
@@ -50,6 +52,12 @@ NTSTATUS SymbolLoader::Load( SymbolData& result )
 /// <returns>Status code</returns>
 NTSTATUS SymbolLoader::LoadFromSymbols( const pe::PEImage& ntdll32, const pe::PEImage& ntdll64, SymbolData& result )
 {
+#ifdef BLACKBONE_MINIMAL
+    UNREFERENCED_PARAMETER( ntdll32 );
+    UNREFERENCED_PARAMETER( ntdll64 );
+    UNREFERENCED_PARAMETER( result );
+    return STATUS_UNSUCCESSFUL;
+#else
     PDBHelper sym32, sym64;
     HRESULT hr = sym32.Init( ntdll32.path(), ntdll32.imageBase() );
     if (!_x86OS && SUCCEEDED( hr ))
@@ -78,6 +86,7 @@ NTSTATUS SymbolLoader::LoadFromSymbols( const pe::PEImage& ntdll32, const pe::PE
     }
 
     return STATUS_UNSUCCESSFUL;
+#endif
 }
 
 /// <summary>

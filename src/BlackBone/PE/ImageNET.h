@@ -1,6 +1,6 @@
 #pragma once
 #include "../Config.h"
-#ifdef COMPILER_MSVC
+#if defined(COMPILER_MSVC) && !defined(BLACKBONE_MINIMAL)
 
 #include "../Include/Winheaders.h"
 
