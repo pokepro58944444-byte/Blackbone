@@ -1,3 +1,5 @@
+#include "../Config.h"
+#ifndef BLACKBONE_MINIMAL
 #include "PDBHelper.h"
 #include "../Misc/Trace.hpp"
 
@@ -167,3 +169,4 @@ HRESULT PDBHelper::PopulateSymbols()
 }
 
 }
+#endif // !BLACKBONE_MINIMAL

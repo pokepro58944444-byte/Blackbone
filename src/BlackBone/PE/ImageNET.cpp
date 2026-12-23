@@ -2,6 +2,7 @@
 #include "ImageNET.h"
 
 #ifdef COMPILER_MSVC
+#ifndef BLACKBONE_MINIMAL
 
 #include "mscoree.h"
 #include "metahost.h"
@@ -220,4 +221,5 @@ std::wstring ImageNET::GetImageRuntimeVer( const wchar_t* ImagePath )
 
 }
 
-#endif
+#endif // !BLACKBONE_MINIMAL
+#endif // COMPILER_MSVC

@@ -1,4 +1,7 @@
 #pragma once
+#ifdef BLACKBONE_MINIMAL
+// PDB symbol loading requires ATL/DIA which needs extra VS components.
+#else
 #include "../include/Types.h"
 #include <3rd_party/DIA/dia2.h>
 #include <Objbase.h>
@@ -56,3 +59,5 @@ private:
 };
 
 }
+
+#endif // !BLACKBONE_MINIMAL

@@ -287,11 +287,7 @@ public:
     /// <returns>DllCharacteristics</returns>
     BLACKBONE_API inline uint32_t DllCharacteristics() const { return _DllCharacteristics; }
 
-#ifdef COMPILER_MSVC
-    /// <summary>
-    /// .NET image parser
-    /// </summary>
-    /// <returns>.NET image parser</returns>
+#if defined(COMPILER_MSVC) && !defined(BLACKBONE_MINIMAL)
     BLACKBONE_API ImageNET& net() { return _netImage; }
 #endif
 
@@ -339,8 +335,8 @@ private:
     std::wstring _imagePath;                    // Image path
     std::wstring _manifestPath;                 // Image manifest container
 
-#ifdef COMPILER_MSVC
-    ImageNET    _netImage;                      // .net image info
+#if defined(COMPILER_MSVC) && !defined(BLACKBONE_MINIMAL)
+    ImageNET    _netImage;
 #endif
 };
 

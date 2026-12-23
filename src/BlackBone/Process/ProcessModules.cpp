@@ -11,7 +11,7 @@
 #include <type_traits>
 #include <iterator>
 
-#ifdef COMPILER_MSVC
+#if defined(COMPILER_MSVC) && !defined(BLACKBONE_MINIMAL)
 #include <mscoree.h>
 #include <metahost.h>
 #endif
@@ -635,7 +635,7 @@ void ProcessModules::UpdateModuleCache( eModSeachType search, eModType type )
 using namespace asmjit;
 using namespace asmjit::host;
 
-#ifdef COMPILER_MSVC
+#if defined(COMPILER_MSVC) && !defined(BLACKBONE_MINIMAL)
 
 /// <summary>
 /// Inject pure IL image.

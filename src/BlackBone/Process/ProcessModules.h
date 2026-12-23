@@ -167,7 +167,7 @@ public:
     /// <returns>Module info. nullptr if failed</returns>
     BLACKBONE_API call_result_t<ModuleDataPtr> Inject( const std::wstring& path, ThreadPtr pThread = nullptr );
 
-#ifdef COMPILER_MSVC
+#if defined(COMPILER_MSVC) && !defined(BLACKBONE_MINIMAL)
     /// <summary>
     /// Inject pure IL image.
     /// </summary>

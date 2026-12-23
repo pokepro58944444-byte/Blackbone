@@ -1,6 +1,7 @@
 #pragma once
 #include "../Config.h"
 #ifdef COMPILER_MSVC
+#ifndef BLACKBONE_MINIMAL
 
 #include "../Include/Winheaders.h"
 
@@ -31,31 +32,14 @@ public:
     BLACKBONE_API ImageNET(void);
     BLACKBONE_API ~ImageNET(void);
 
-    /// <summary>
-    /// Initialize COM classes
-    /// </summary>
-    /// <param name="path">Image file path</param>
-    /// <returns>true on success</returns>
     BLACKBONE_API bool Init( const std::wstring& path );
-
-    /// <summary>
-    /// Extract methods from image
-    /// </summary>
-    /// <param name="methods">Found Methods</param>
-    /// <returns>true on success</returns>
     BLACKBONE_API bool Parse( mapMethodRVA* methods = nullptr );
-
-    /// <summary>
-    /// Get image .NET runtime version
-    /// </summary>
-    /// <returns>runtime version, "n/a" if nothing found</returns>
     BLACKBONE_API static std::wstring GetImageRuntimeVer( const wchar_t* ImagePath );
 
 private:
-    std::wstring _path;         // Image path
-    mapMethodRVA _methods;      // Image methods
+    std::wstring _path;
+    mapMethodRVA _methods;
 
-    // COM helpers
     CComPtr<IMetaDataDispenserEx>    _pMetaDisp;
     CComPtr<IMetaDataImport>         _pMetaImport;
     CComPtr<IMetaDataAssemblyImport> _pAssemblyImport;
@@ -63,4 +47,5 @@ private:
 
 }
 
-#endif
+#endif // !BLACKBONE_MINIMAL
+#endif // COMPILER_MSVC
